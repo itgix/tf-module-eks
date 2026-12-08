@@ -185,6 +185,12 @@ variable "eks_volume_iops" {
   default     = 3000
 }
 
+variable "eks_volume_device_name" {
+  description = "Device name of the node volume sized by eks_disk_size; \"/dev/xvda\" is the root volume (AL2023) and the OS volume on Bottlerocket, set \"/dev/xvdb\" on Bottlerocket to size the data volume that holds images and ephemeral storage"
+  type        = string
+  default     = "/dev/xvda"
+}
+
 variable "eks_node_additional_policies" {
   description = "Additional policies to attach to the EKS worker nodes IAM role"
   type        = map(string)
