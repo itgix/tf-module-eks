@@ -113,7 +113,7 @@ module "eks" {
 
       block_device_mappings = {
         xvda = {
-          device_name = "/dev/xvda"
+          device_name = var.eks_volume_device_name
           ebs = {
             volume_size           = var.eks_disk_size
             volume_type           = var.eks_volume_type
