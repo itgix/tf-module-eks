@@ -96,12 +96,12 @@ variable "enable_efs_csi" {
 }
 
 variable "addons_versions" {
-  description = "Configuration of the standard EKS add-ons. Defaults match the default eks_cluster_version; override any subset, unset entries keep their default"
+  description = "Configuration of the standard EKS add-ons. Defaults are versions offered for the default eks_cluster_version; override any subset, unset entries keep their default"
   type = object({
-    kube_proxy                  = optional(string, "v1.36.0-eksbuild.58")
+    kube_proxy                  = optional(string, "v1.37.0-eksbuild.39")
     vpc_cni                     = optional(string, "v1.23.2-eksbuild.8")
-    coredns                     = optional(string, "v1.14.7-eksbuild.22")
-    ebs_csi                     = optional(string, "v1.67.2-eksbuild.1")
+    coredns                     = optional(string, "v1.14.7-eksbuild.35")
+    ebs_csi                     = optional(string, "v1.69.0-eksbuild.1")
     efs_csi                     = optional(string, "v3.5.3-eksbuild.1")
     resolve_conflicts_on_create = optional(string, "OVERWRITE")
   })
